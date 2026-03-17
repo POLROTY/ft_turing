@@ -1,0 +1,39 @@
+
+{
+  "name": "unary_add_compact",
+  "alphabet": ["1", "+", "=", "."],
+  "blank": ".",
+  "states": [
+    "seek_plus",
+    "inspect_after_hole",
+    "fill_old_hole",
+    "move_to_new_hole",
+    "erase_hole",
+    "HALT"
+  ],
+  "initial": "seek_plus",
+  "finals": ["HALT"],
+  "transitions": {
+    "seek_plus": [
+      { "read": "1", "to_state": "seek_plus", "write": "1", "action": "RIGHT" },
+      { "read": "+", "to_state": "inspect_after_hole", "write": "+", "action": "RIGHT" }
+    ],
+
+    "inspect_after_hole": [
+      { "read": "1", "to_state": "fill_old_hole", "write": "+", "action": "LEFT" },
+      { "read": "=", "to_state": "erase_hole", "write": ".", "action": "LEFT" }
+    ],
+
+    "fill_old_hole": [
+      { "read": "+", "to_state": "move_to_new_hole", "write": "1", "action": "RIGHT" }
+    ],
+
+    "move_to_new_hole": [
+      { "read": "+", "to_state": "inspect_after_hole", "write": "+", "action": "RIGHT" }
+    ],
+
+    "erase_hole": [
+      { "read": "+", "to_state": "HALT", "write": ".", "action": "LEFT" }
+    ]
+  }
+}

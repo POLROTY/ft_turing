@@ -1,0 +1,55 @@
+{
+  "name": "zero_n_one_n",
+  "alphabet": ["0", "1", ".", "X", "Y", "y", "n"],
+  "blank": ".",
+  "states": [
+    "scan_start",
+    "find_one",
+    "return_left",
+    "check_done",
+    "write_yes",
+    "write_no",
+    "HALT"
+  ],
+  "initial": "scan_start",
+  "finals": ["HALT"],
+  "transitions": {
+    "scan_start": [
+      { "read": "X", "to_state": "scan_start", "write": "X", "action": "RIGHT" },
+      { "read": "0", "to_state": "find_one", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "check_done", "write": "Y", "action": "RIGHT" },
+      { "read": "1", "to_state": "write_no", "write": "1", "action": "RIGHT" },
+      { "read": ".", "to_state": "write_yes", "write": ".", "action": "RIGHT" }
+    ],
+    "find_one": [
+      { "read": "0", "to_state": "find_one", "write": "0", "action": "RIGHT" },
+      { "read": "X", "to_state": "find_one", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "find_one", "write": "Y", "action": "RIGHT" },
+      { "read": "1", "to_state": "return_left", "write": "Y", "action": "LEFT" },
+      { "read": ".", "to_state": "write_no", "write": ".", "action": "RIGHT" }
+    ],
+    "return_left": [
+      { "read": "0", "to_state": "return_left", "write": "0", "action": "LEFT" },
+      { "read": "1", "to_state": "return_left", "write": "1", "action": "LEFT" },
+      { "read": "X", "to_state": "return_left", "write": "X", "action": "LEFT" },
+      { "read": "Y", "to_state": "return_left", "write": "Y", "action": "LEFT" },
+      { "read": ".", "to_state": "scan_start", "write": ".", "action": "RIGHT" }
+    ],
+    "check_done": [
+      { "read": "Y", "to_state": "check_done", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "write_yes", "write": ".", "action": "RIGHT" },
+      { "read": "0", "to_state": "write_no", "write": "0", "action": "RIGHT" },
+      { "read": "1", "to_state": "write_no", "write": "1", "action": "RIGHT" }
+    ],
+    "write_yes": [
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "write_no": [
+      { "read": "0", "to_state": "write_no", "write": "0", "action": "RIGHT" },
+      { "read": "1", "to_state": "write_no", "write": "1", "action": "RIGHT" },
+      { "read": "X", "to_state": "write_no", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "write_no", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "n", "action": "RIGHT" }
+    ]
+  }
+}
