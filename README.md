@@ -1,6 +1,6 @@
 # ft_turing
 
-A beginner-friendly OCaml implementation of the `ft_turing` project.
+An OCaml implementation of the `ft_turing` project. minus machine number 5
 
 ## What is already here
 
@@ -31,14 +31,3 @@ If `ocamlc` or `ocamlopt` are missing, install OCaml first. This repository curr
 ./ft_turing res/unary_add.json "111+11="
 ./ft_turing res/even_zeros.json "0000"
 ```
-
-## Beginner roadmap
-
-1. Read `src/types.ml` first.
-2. Then read `src/machine.ml` from top to bottom.
-3. Ignore `src/json.ml` until the simulator makes sense.
-4. Once the simulator is clear, start designing more machine descriptions in `res/`.
-
-## Scope
-
-This repository is focused on the mandatory simulator work only.
